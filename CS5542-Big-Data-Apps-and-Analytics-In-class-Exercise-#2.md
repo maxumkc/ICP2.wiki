@@ -6,6 +6,7 @@ Example Input United States Incident Separated Unified Investments Board
 Example Output U, United, Unified S, States, Separated I, Incident, Investments B, Board 
 
 Code 1.
+#import some function of spark
 import sys
 import os
 
@@ -19,6 +20,7 @@ def transform(tuple): # tuple = (U, {United, Unified})
         r += ", " + item 
     return r
 
+# set local address
 conf = SparkConf().setMaster("local")
 sc = SparkContext(conf=conf)
 
@@ -34,7 +36,7 @@ uUnited = words.map(lambda word: (word[0], word))
 # group by the key and transform the uUnited into str
 uGroup = uUnited.groupByKey().map(transform)
 
-#saving the output file
+# save the output file
 uGroup.saveAsTextFile("output.txt")
 
 #print a output
