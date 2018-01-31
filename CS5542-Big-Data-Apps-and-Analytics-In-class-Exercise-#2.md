@@ -6,14 +6,14 @@ Example Input United States Incident Separated Unified Investments Board
 Example Output U, United, Unified S, States, Separated I, Incident, Investments B, Board 
 
 Code 1.
-#import some function of spark
+# import some function of spark
 import sys
 import os
 
 from pyspark import SparkContext
 from pyspark import SparkConf
 
- # define an interation                         
+# define an interation                         
 def transform(tuple): # tuple = (U, {United, Unified})
     r = tuple[0]  # r = U
     for item in tuple[1]:
@@ -39,7 +39,7 @@ uGroup = uUnited.groupByKey().map(transform)
 # save the output file
 uGroup.saveAsTextFile("output.txt")
 
-#print a output
+# print a output
 for var in uGroup.collect():
     print(var)
 
