@@ -24,7 +24,7 @@ def transform(tuple): # tuple = (U, {United, Unified})
 conf = SparkConf().setMaster("local")
 sc = SparkContext(conf=conf)
 
-#read a file
+# read a file
 lines=sc.textFile("class2.data")
 
 # split the line by space into words
